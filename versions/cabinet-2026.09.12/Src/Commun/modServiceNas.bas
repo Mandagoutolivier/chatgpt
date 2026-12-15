@@ -38,7 +38,11 @@ Public Function Appeler(ByVal operation As String, ByVal params As Object) As Ob
     Dim requete As Object, reponse As Object, http As Object, flux As Object
     Dim base As String, jeton As String, payload As String, cle As String, octets As Variant
     base = Trim$(modFichiers.LireTexteUTF8(Environ$("APPDATA") & "\CabinetCardio\service.url"))
-    If LCase$(Left$(base, 8)) <> "https://" Then Err.Raise vbObjectError + 1100, "Service NAS", "Adresse HTTPS du service absente ou invalide."
+    ' Les anciens installateurs terminent service.url par un retour de ligne.
+    Do While Right$(base, 1) = vbCr Or Right$(base, 1) = vbLf
+        base = Left$(base, Len(base) - 1)
+    Loop
+    If LCase$(Left$(base, 8)) <> "https://" Or InStr(base, vbCr) Or InStr(base, vbLf) Then Err.Raise vbObjectError + 1100, "Service NAS", "Adresse HTTPS du service absente ou invalide."
     Do While Right$(base, 1) = "/": base = Left$(base, Len(base) - 1): Loop
     jeton = Trim$(modFichiers.LireTexteUTF8(Environ$("APPDATA") & "\CabinetCardio\service.token"))
     If Len(jeton) < 32 Or InStr(jeton, vbCr) Or InStr(jeton, vbLf) Then Err.Raise vbObjectError + 1101, "Service NAS", "Identifiant de connexion du poste absent ou invalide."

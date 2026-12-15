@@ -12,10 +12,11 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from .domain import Refus, patient_valide, date_fr, chevauche, creneau, montant, empreinte, comparer_clinique, plier, valider_nir
 from .files import Documents
+from .sms import Notifications
 
-READS = {'table.read', 'record.get', 'attentes', 'reprises', 'publications', 'whoami',
+READS = {'sms.preview', 'table.read', 'record.get', 'attentes', 'reprises', 'publications', 'whoami',
          'correspondent.resolve', 'clinical.compare', 'dictionary.read', 'journal.read', 'nir.validate'}
-SECRETARIAT = {'table.add', 'table.update', 'arrive', 'cancel_arrival', 'bill', 'printed', 'ack', 'payment'}
+SECRETARIAT = {'sms.preview', 'sms.send', 'table.add', 'table.update', 'arrive', 'cancel_arrival', 'bill', 'printed', 'ack', 'payment'}
 MEDECIN = {'claim', 'release', 'draft', 'publish'}
 SHARED = {'dictionary.add', 'correspondent.save'}
 GENRES = {'PATIENTS', 'CORRESPONDANTS', 'RDV', 'ACTES', 'MEDICAMENTS', 'EXPRESSIONS'}
@@ -29,7 +30,8 @@ RDV_FIELDS = ['ID','PatientID','Date','Heure','DureeMin','Motif','ActePrevu','St
 ACTE_FIELDS = ['Code','Libelle','Tarif','CodeAssocie','TarifAssocie','LibelleCerfa','Actif','Notes']
 
 class Service:
-    def __init__(self, dsn: str, documents: Documents, clock=None):
+    def __init__(self, dsn: str, documents: Documents, clock=None, sms: Notifications | None=None):
+        self.sms = sms or Notifications()
         self.dsn = dsn
         self.documents = documents
         self.clock = clock or (lambda: datetime.now(ZoneInfo('Europe/Paris')))
@@ -61,6 +63,13 @@ class Service:
         changing = operation not in READS
         if changing and not re.fullmatch(r'[A-Za-z0-9_-]{16,100}', request_id):
             raise Refus('Identifiant de commande obligatoire.',422)
+        if operation == 'sms.preview':
+            if set(params) != {'id'}:
+                raise Refus('Identifiant patient requis.',422)
+            self.sms.actualiser(self.connexion, params['id'], self.clock())
+            with self.connexion() as db:
+                patient = self._record(db, 'PATIENTS', params['id'])
+                return self.sms.apercu(db, patient, acteur['identifiant'], self.clock())
         digest = empreinte({'operation':operation,'params':params})
         with self.connexion() as db:
             if changing:
@@ -71,8 +80,14 @@ class Service:
                                  (acteur['identifiant'],request_id)).fetchone()
                 if old:
                     if old['empreinte'] != digest: raise Refus('Identifiant de commande reutilise avec un contenu different.')
+                    if operation == 'sms.send':
+                        return self.sms.relire(db, old['resultat']['ID'])
                     return old['resultat']
-            result = self._operation(db, acteur, operation, params)
+            if operation == 'sms.send':
+                patient = self._record(db, 'PATIENTS', params['id'])
+                result, mobile = self.sms.reserver(db, patient, acteur['identifiant'], params, self.clock())
+            else:
+                result = self._operation(db, acteur, operation, params)
             if changing:
                 db.execute('INSERT INTO commandes(compte,id,empreinte,resultat) VALUES (%s,%s,%s,%s)',
                            (acteur['identifiant'],request_id,digest,Jsonb(result)))
@@ -80,7 +95,11 @@ class Service:
                 object_id = str(result.get('ID',result.get('ConsultationID',''))) if isinstance(result,dict) else ''
                 db.execute('INSERT INTO evenements(compte,operation,objet) VALUES (%s,%s,%s)',
                            (acteur['identifiant'],operation,object_id))
-            return result
+        # Réserver et journaliser AVANT le POST. Une requête rejouée ne fait que
+        # relire le résultat, même après une coupure ou un redémarrage du NAS.
+        if operation == 'sms.send' and result['Statut'] == 'en_cours':
+            return self.sms.transmettre(self.connexion, result['ID'], mobile)
+        return result
 
     def _record(self, db, genre: str, ident: str) -> dict:
         row = db.execute('SELECT donnees,revision FROM ressources WHERE genre=%s AND id=%s',(genre,ident)).fetchone()
@@ -153,7 +172,11 @@ class Service:
         db.execute("UPDATE ressources SET donnees=jsonb_set(donnees,'{Statut}',%s),revision=revision+1 WHERE genre='RDV' AND id=%s",(Jsonb(status),ident))
 
     def _operation(self, db, actor, op, p):
-        if op == 'whoami': return {'ID':actor['identifiant'],'roles':actor['roles'],'version':'2026.09.12','protocole':2}
+        if op == 'whoami':
+            result = {'ID':actor['identifiant'],'roles':actor['roles'],'version':'2026.09.12','protocole':2}
+            if 'secretariat' in actor['roles']:
+                result['mode_sms'] = self.sms.mode
+            return result
         if op == 'record.get': return self._record(db,p['genre'],p['id'])
         if op in {'table.add','table.update','correspondent.save'}:
             genre='CORRESPONDANTS' if op=='correspondent.save' else p['genre']

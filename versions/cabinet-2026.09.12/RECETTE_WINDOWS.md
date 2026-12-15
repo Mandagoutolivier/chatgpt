@@ -10,6 +10,9 @@ Effectuer cette recette sur un partage et un service d'essai avec données ficti
 | Source ou binaire modifié après validation | Activation refusée ; nouvelle préparation/validation nécessaire |
 | Jeton médecin utilisé comme secrétariat | Mutation des patients/agenda refusée par le serveur |
 | NAS ou HTTPS inaccessible | Message d'erreur ; aucune sélection d'une ancienne arrivée locale comme si elle était actuelle |
+| [SMS en simulation](SMS.md), mobile absent, fixe ou invalide | Envoi bloqué et correction proposée, même si Tel est renseigné |
+| Aperçu de retrait, refus puis confirmation simulée | Patient, mobile, nom, ligne de rappel et créneaux exacts, Non par défaut, aucune transmission |
+| [Essai OVHcloud facultatif](Serveur/SMS_OVHCLOUD.md) avant activation réelle | Un seul mobile autorisé, contrôle de la signature et du fixe, suivi et blocage du doublon |
 | Nouvelle fiche : nom, prénom, DDN, sexe, coordonnées et médecin | Une fiche NAS ; sexe inconnu non inventé, date impossible refusée |
 | Même fiche ouverte sur deux postes | La seconde sauvegarde avec ancienne révision est refusée |
 | Deux prises du même créneau | Une seule réussit |

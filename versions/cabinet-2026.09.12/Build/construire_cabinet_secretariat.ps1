@@ -27,7 +27,8 @@ try {
     $wb = $excel.Workbooks.Open($built, 0, $false)
     Lier-FeuillesVba $wb $manifest.excel
     Installer-SourcesVba $wb.VBProject $manifest.excel $RacineSources
-    $ws=$wb.Worksheets.Item(1)
+    $ws=$wb.Worksheets.Item('Accueil')
+    Ajouter-BoutonSms $ws
     $top=80
     foreach ($shape in $ws.Shapes) { $top=[Math]::Max($top,[double]$shape.Top+[double]$shape.Height+20) }
     $n=0

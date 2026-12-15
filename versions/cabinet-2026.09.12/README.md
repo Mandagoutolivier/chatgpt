@@ -1,3 +1,7 @@
+## Essai des SMS au secrétariat
+
+Le bouton **Envoi de SMS** fonctionne d’abord en simulation, sans achat. Consulter le [guide du secrétariat et de la configuration Synology](SMS.md) avant de lancer l’installation dans un environnement d’essai isolé. Cette branche ne contient aucune clé OVHcloud.
+
 # Cabinet Cardio — version 2026.09.12, service NAS
 
 Cette version reprend l'audit du commit `44ff5bb` et remplace les écritures concurrentes dans les classeurs par un service transactionnel PostgreSQL sur le Synology. Word reste l'interface de dictée, Excel celle du secrétariat. SQLite est uniquement un cache local des patients arrivés pour le poste médecin.

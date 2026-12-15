@@ -346,8 +346,8 @@
     "host": "word",
     "module": "modServiceNas",
     "source": "Src/Commun/modServiceNas.bas",
-    "lines": 99,
-    "sha256": "0d1ac8803018e92ab26c8d1a31e0e7f5b6891743280c1c6d00541745df898121"
+    "lines": 103,
+    "sha256": "56d3cddd9e4372f415833a4942559e162a3f58f32abb39f7d381016f4d47461d"
   },
   {
     "host": "word",
@@ -449,6 +449,13 @@
   },
   {
     "host": "excel",
+    "module": "modSms",
+    "source": "Src/Excel/modSms.bas",
+    "lines": 97,
+    "sha256": "669d24eab873b6ba427f5b8071c7c6e4abc40ca3792cfe55684a1a7c69668633"
+  },
+  {
+    "host": "excel",
     "module": "modJson",
     "source": "Src/Commun/modJson.bas",
     "lines": 240,
@@ -514,7 +521,7 @@
     "host": "excel",
     "module": "modServiceNas",
     "source": "Src/Commun/modServiceNas.bas",
-    "lines": 99,
-    "sha256": "0d1ac8803018e92ab26c8d1a31e0e7f5b6891743280c1c6d00541745df898121"
+    "lines": 103,
+    "sha256": "56d3cddd9e4372f415833a4942559e162a3f58f32abb39f7d381016f4d47461d"
   }
 ]

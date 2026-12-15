@@ -325,6 +325,11 @@
       "path": "Src/Excel/modJournal.bas"
     },
     {
+      "name": "modSms",
+      "kind": "module",
+      "path": "Src/Excel/modSms.bas"
+    },
+    {
       "name": "modJson",
       "kind": "module",
       "path": "Src/Commun/modJson.bas"

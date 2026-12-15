@@ -42,6 +42,20 @@ function Lier-FeuillesVba($Classeur, $Entrees) {
     foreach ($binding in $bindings) { $binding.component.Name=$binding.name }
 }
 
+function Ajouter-BoutonSms($Accueil) {
+    # Aligner l'action sur "Modifier un patient" sans dependre du nom localise du bouton.
+    foreach ($shape in $Accueil.Shapes) {
+        if ([string]$shape.OnAction -notmatch '(^|[!.])UI_ModifierPatient$') { continue }
+        $left=[double]$shape.Left+[double]$shape.Width+12
+        $button=$Accueil.Buttons().Add($left,$shape.Top,$shape.Width,$shape.Height)
+        $button.Caption='Envoi de SMS'
+        $button.OnAction='UI_EnvoiSMS'
+        $button.PrintObject=$false
+        return
+    }
+    throw 'Bouton Modifier un patient introuvable sur Accueil.'
+}
+
 function Lire-ModuleVba($Module) {
     $count=[int]$Module.CountOfLines
     if ($count -eq 0) { return '' }

@@ -21,6 +21,15 @@ class FeuillesEssai {
         return $this.ParNom[$Nom]
     }
 }
+class AccueilEssai {
+    [object[]]$Shapes=@()
+    [object]$Bouton
+    [object] Buttons() { return $this }
+    [object] Add([double]$X,[double]$Y,[double]$Largeur,[double]$Hauteur) {
+        $this.Bouton=[pscustomobject]@{Left=$X;Top=$Y;Width=$Largeur;Height=$Hauteur;Caption='';OnAction='';PrintObject=$true}
+        return $this.Bouton
+    }
+}
 $count=0
 function Verifier([bool]$Condition,[string]$Nom) { if (-not $Condition) { throw "ECHEC : $Nom" };$script:count++;Write-Host "PASS : $Nom" }
 function Refuser([scriptblock]$Action,[string]$Nom) { $rejected=$false;try { & $Action } catch { $rejected=$true };Verifier $rejected $Nom }
@@ -46,7 +55,21 @@ try {
         $mapped=@($documents | Where-Object { $null -ne $_.PSObject.Properties['sheet'] -and $_.sheet -eq $sheet.GetAttribute('name') })
         Verifier ($mapped.Count -eq 1) ('feuille du modele declaree : '+$sheet.GetAttribute('name'))
     }
+    Verifier ((Lire-EntreeZip $zip 'xl/worksheets/sheet1.xml') -match 'macro="UI_ModifierPatient"') 'bouton repere du modele pour le SMS'
 } finally { $zip.Dispose() }
+$accueil=[AccueilEssai]::new()
+Refuser { Ajouter-BoutonSms $accueil } 'absence de repere SMS detectee pendant la construction'
+$accueil.Shapes=@([pscustomobject]@{OnAction='UI_Agenda'}, [pscustomobject]@{
+    OnAction="'Cabinet.xlsm'!UI_ModifierPatient";Left=20.4;Top=189.6;Width=217.2;Height=30
+})
+Ajouter-BoutonSms $accueil
+$bouton=$accueil.Bouton
+Verifier ($bouton.Caption -eq 'Envoi de SMS' -and -not $bouton.PrintObject) 'bouton SMS sur Accueil hors impression'
+Verifier ($bouton.Left -gt 237.6 -and $bouton.Top -eq 189.6 -and $bouton.Width -eq 217.2 -and $bouton.Height -eq 30) 'bouton SMS a droite de Modifier un patient'
+$sms=@($manifest.excel | Where-Object { $_.name -eq 'modSms' -and $_.kind -eq 'module' })
+Verifier ($sms.Count -eq 1) 'module SMS inclus dans la construction Excel'
+$codeSms=Lire-CodeVba (Join-Path $root $sms[0].path)
+Verifier ($bouton.OnAction -eq 'UI_EnvoiSMS' -and $codeSms -match '(?m)^Public Sub UI_EnvoiSMS\(\)') 'action SMS liee a une macro publique'
 foreach ($automatic in @('Feuil2','Sheet2')) {
     $wb=Classeur $automatic
     $agenda=$wb.VBProject.VBComponents[1]

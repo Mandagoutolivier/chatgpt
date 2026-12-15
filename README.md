@@ -1,3 +1,7 @@
+## Essai des SMS au secrétariat
+
+Le bouton **Envoi de SMS** fonctionne d’abord en simulation, sans achat. Consulter le [guide du secrétariat et de la configuration Synology](versions/cabinet-2026.09.12/SMS.md) avant de lancer l’installation dans un environnement d’essai isolé. Cette branche ne contient aucune clé OVHcloud.
+
 ## Installation en un fichier
 
 Télécharger **[Demarrer_Installation_Cabinet.cmd](Installateur/Demarrer_Installation_Cabinet.cmd)**, puis double-cliquer : téléchargement du dépôt privé, vérification, choix domicile/secrétariat/cabinet, préparation et activation guidée. Le serveur Synology doit être disponible. Le lanceur ouvre Office pour la compilation et attend la confirmation des essais avant activation. [Mode d'emploi](Installateur/README.md).

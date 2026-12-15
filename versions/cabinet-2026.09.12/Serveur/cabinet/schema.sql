@@ -62,3 +62,14 @@ CREATE INDEX IF NOT EXISTS ressources_rdv_date ON ressources ((donnees->>'Date')
 CREATE INDEX IF NOT EXISTS consultations_file ON consultations(etat,modifie_le);
 CREATE INDEX IF NOT EXISTS consultations_proprietaire ON consultations(proprietaire,etat);
 CREATE INDEX IF NOT EXISTS publications_file ON publications(etat,cree_le);
+
+-- Le mobile et le texte du SMS ne sont pas recopiés dans l'historique.
+CREATE TABLE IF NOT EXISTS sms_notifications(
+    id text PRIMARY KEY,
+    patient_id text NOT NULL,
+    compte text NOT NULL REFERENCES comptes(identifiant),
+    mode text NOT NULL CHECK(mode IN ('simulation','essai','reel')),
+    etat text NOT NULL CHECK(etat IN ('simule','en_cours','accepte','livre','refuse','echec','incertain')),
+    cree_le timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sms_patient_date ON sms_notifications(patient_id,cree_le DESC);

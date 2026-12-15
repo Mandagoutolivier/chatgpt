@@ -1,6 +1,7 @@
 from __future__ import annotations
 from contextlib import asynccontextmanager
 from pathlib import Path
+import json
 import os
 import logging
 import psycopg
@@ -10,6 +11,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from .domain import Refus
 from .files import Documents
 from .service import Service
+from .sms import Notifications
+from .ovh_sms import OvhSms
 
 class Commande(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -18,13 +21,34 @@ class Commande(BaseModel):
     request_id: str = Field(default='',max_length=100)
 
 
+def notifications_environnement():
+    chemin = os.getenv('CABINET_SMS_CONFIG')
+    if chemin is None:
+        return Notifications()  # simulation sans aucune clé ni accès au prestataire
+    try:
+        valeurs = json.loads(Path(chemin).read_text(encoding='utf-8'))
+        if not isinstance(valeurs, dict) or valeurs.get('mode') not in ('essai','reel'):
+            raise ValueError
+        mode = valeurs.pop('mode')
+        denomination = valeurs.pop('denomination')
+        fixe = valeurs.pop('fixe')
+        mobile = valeurs.pop('mobile_essai') if mode == 'essai' else ''
+        if not isinstance(mobile, str) or not valeurs.get('sender'):
+            raise ValueError
+        return Notifications(mode, OvhSms(**valeurs), mobile, denomination, fixe)
+    except (OSError, KeyError, TypeError, ValueError):
+        logging.getLogger('cabinet').error('Configuration SMS indisponible. Envoi désactivé.')
+        return Notifications('indisponible')
+
+
 def service_environnement():
     dsn=os.getenv('CABINET_DATABASE_URL')
     if not dsn:
         from psycopg.conninfo import make_conninfo
         password=Path(os.environ['DB_PASSWORD_FILE']).read_text().strip()
         dsn=make_conninfo(host=os.getenv('DB_HOST','db'),dbname='cabinet',user='cabinet',password=password)
-    return Service(dsn,Documents(Path(os.getenv('CABINET_DATA','/data')),os.environ['CABINET_UNC']))
+    return Service(dsn,Documents(Path(os.getenv('CABINET_DATA','/data')),os.environ['CABINET_UNC']),
+                   sms=notifications_environnement())
 
 
 def create_app(service: Service | None=None):

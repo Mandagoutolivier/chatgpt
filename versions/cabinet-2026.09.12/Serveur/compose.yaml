@@ -35,7 +35,7 @@ services:
     volumes:
       - ${CABINET_DATA_VOLUME:?Renseigner le chemin LOCAL du partage NAS}:/data
     ports:
-      - 127.0.0.1:8765:8765
+      - "127.0.0.1:${CABINET_API_PORT:-8765}:8765"
     read_only: true
     tmpfs: [/tmp]
     security_opt: [no-new-privileges:true]

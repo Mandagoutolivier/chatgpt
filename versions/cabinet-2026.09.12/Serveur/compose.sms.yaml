@@ -1,0 +1,9 @@
+# Complément facultatif pour un essai facturé ou pour la production.
+services:
+  api:
+    environment:
+      CABINET_SMS_CONFIG: /run/secrets/sms_config
+    secrets: [sms_config]
+secrets:
+  sms_config:
+    file: ./secrets/sms.json

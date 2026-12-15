@@ -8,7 +8,7 @@ $bootLock=$null
 try {
     if ($env:OS -ne 'Windows_NT') { throw 'Ce lanceur necessite Windows.' }
     Write-Host ('Cabinet Cardio - installation guidee - version '+$Commit.Substring(0,7))
-    Write-Host 'Utilisez votre session Windows habituelle, sans Executer en tant qu administrateur.'
+    Write-Host 'Branche SMS en essai. Utilisez la session Windows et le NAS de test dedies, sans droits administrateur.'
     $cache=Join-Path $env:LOCALAPPDATA 'CabinetCardio\Installation\Sources'
     [void][IO.Directory]::CreateDirectory($cache)
     $bootLock=[IO.File]::Open((Join-Path $cache 'telechargement.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
@@ -16,7 +16,7 @@ try {
     if (-not (Test-Path -LiteralPath $package)) {
         $url="https://github.com/Mandagoutolivier/chatgpt/archive/$Commit.zip"
         Write-Host ''
-        Write-Host 'Le navigateur va telecharger une version precise du depot prive.'
+        Write-Host 'Le navigateur va telecharger une version precise du depot GitHub.'
         Write-Host 'Si GitHub demande une connexion, utilisez votre compte ayant acces au depot.'
         Write-Host 'Si une page 404 apparait : connectez-vous a github.com, puis rouvrez le lien ci-dessous.'
         Write-Host $url
