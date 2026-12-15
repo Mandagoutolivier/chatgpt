@@ -63,21 +63,22 @@ function Extraire-PaquetCabinet([string]$Archive,[string]$Destination,[string]$C
 
 # Ce modele est assemble avec les outils et les empreintes par generer_lanceur.py.
 # Aucun mot de passe ni jeton GitHub n est demande ou conserve.
-$Commit='d7479552db94941612c20989696ac16b745fcd19'
+$Commit='9df74f93561e462977745e6852cd1773ab2ebcfa'
 $Empreintes=@'
 {
   ".dockerignore": "30eae15fc1fa5b14ff10f03e58ed06cb18f519802455a73df93d0de4bf6d807f",
   "AUDIT.md": "d28f2a32618dea4ab44bf848879a848ab55e0788cc723346bc2570a2e35517a9",
   "Build/assistant_installation.ps1": "d7be691963c57e092a3dd627edb28d57a34cc33d91490d90444dee226e989b06",
-  "Build/construire_cabinet_secretariat.ps1": "96b468cbb32f309cb28728416ad0b8853266388fc2770954de4bacbb12da2da4",
-  "Build/construire_modele_unifie.ps1": "03a3ba9f0e44c8713d4deab6c5e1a84169a24a8063bed475263c09494f85c44b",
+  "Build/connecter_essai_sms.ps1": "02efb4e8cfe161a186deb48893677a274a5cb76c233fd66f81f17822623a259e",
+  "Build/construire_cabinet_secretariat.ps1": "72478c2bc0813abb78b866641fff2432c5a62d3dad48325eb02e0a919038f05e",
+  "Build/construire_modele_unifie.ps1": "81c9cf20621805d392f1ea36bd1e2801ffd19883a9a32e014cef1f05854ae0b0",
   "Build/donnees_initiales.json": "2c6a672f018d9db815c4f3fcdc91892db9b9a43bb3c7477bc83f49cb4b23b790",
-  "Build/initialiser_nas.ps1": "4598eac4dc1a80addb0aefd486f109d82087000c64912abea66c854bc6f507f1",
-  "Build/installer_multi_postes.ps1": "1c1675568434656116291bdd0a36592764b577e86e5e39316abd85b9f84c16d9",
+  "Build/initialiser_nas.ps1": "4a3c3bec32126dfa6cf4b34f018fb275d370f08cd581f3f7d616d6a0123862e7",
+  "Build/installer_multi_postes.ps1": "70717f74125e804d9ba1e537d6152f88474ca47bc947cbf41829b10616c6f236",
   "Build/installer_sqlite_medecin.ps1": "0d6221fa88894d767fdad5d8a6eb290a52c27830629b5557fc73eed52673ebc7",
-  "Build/manifest.json": "7100344ca659bfe3a85bafd47c292cba5bfbf237c05a79650cf3132e07a6f9f6",
+  "Build/manifest.json": "f7330d021466dad783bead747d1f44969228f69709be819f2329e05b2ad99f80",
   "Build/outils_assistant.ps1": "08e27219541566fc75b69ab2167ce1e72d355347f6c1554d46975869d3c419d2",
-  "Build/outils_construction.ps1": "cd519c89b5a0da498001abe5efdcd1300c3f68c53ded8d26e60e75fa3de65409",
+  "Build/outils_construction.ps1": "8d2077c0f2b3d8b1bd66518093b1da1bf51737174e2cfa3fcf764f1c04ca95b9",
   "Build/outils_installation.ps1": "daa32259aca3c5266f2f6114eb6be008efcf02a31bcd5ee95b862fee0178e793",
   "Build/outils_telechargement.ps1": "a20c18c69d5bbd823a72d036d047cd20505985440529fe03dbd9323ecf74d705",
   "Build/restaurer_poste.ps1": "055022fe8b814f2d2f2cf0950d952608a91b97621833d0e464b3ee16527e0127",
@@ -102,37 +103,46 @@ $Empreintes=@'
   "ModelesSource/Cabinet(1).dotm": "493ed179d97ec4f15cafe39e44f9a6d2c0ce56a42927cf0fd4acafd860dabdb5",
   "ModelesSource/Cabinet.xlsm": "714e9458066bd28b8b6e6f6e9f65b2d673d3285c1915b57216e780d5e75f04ff",
   "ModelesSource/ModeleCourrierChatGPT_PROD(6).dotm": "a8ccb702e8defc9fce19b9afb968c4f7cd5b25d59da562dba172bc6b51b85524",
-  "README.md": "5ef1e9623367195b334188990f801eff3374edacc815ac9fd631c61627cc4338",
-  "RECETTE_WINDOWS.md": "8749183e7c9d0e57f019a3a075b239181feb64dc74b4ce4e10ce62ecba81e362",
+  "README.md": "9a004a49198f66184c70ef33a584adb896dd4e32a63f3816ad1dc46428f1cb6b",
+  "RECETTE_WINDOWS.md": "fb5b6779ac11982ea218024a1cda105b6aca27e93960e4b85af1795a0fd5e466",
+  "SMS.md": "5c75f4b860e17d6e0d1bf48faf12cce9fdb9716571c5ba488f936ca01370642a",
   "Serveur/.dockerignore": "891c19e4a4cc9f2b65c507511effbb989345d165389833708b19671f3fc4b58f",
   "Serveur/.env.example": "54b6a40fe98c2a1c40d5a97159ef4ca819a7761128e1c46c7efa480ee166809b",
-  "Serveur/Dockerfile": "529096dcb342f690289782313bc1a1d21e44d22edb9f69b0dd014d7bc1ba009d",
+  "Serveur/Dockerfile": "1a8851fe7f1f529f5cbde88afc0009b96cc96c80d9703849c531449a5923ddd2",
   "Serveur/INSTALLATION_NAS.md": "6014fee7d6f9bc59a52e9052daf27a7c44185060decec797df10d10f98627102",
+  "Serveur/SMS_OVHCLOUD.md": "23b63d0b2ed1bc79cafeee4a7cb7c5848aac7c36192d64041aec6224a43ebe99",
   "Serveur/cabinet/__init__.py": "eb5a55e6e2b94787dba75aa3fbad0c5da564e583ab4bab302dbb5a04e8a4491a",
   "Serveur/cabinet/admin.py": "1b86b34db19d9b440f06e3d0b45163c639c3ca1ac6b38b16d8347c9f3c3c60b1",
-  "Serveur/cabinet/api.py": "c1cfb55c87ad9dbd78df743fa0c458a90fda75ac9deb5231114587faaebb94a1",
+  "Serveur/cabinet/api.py": "b25028e80981fd0dc795efe76e7a195bc0df26e4cea4f2ee25084d0cb8a461c4",
   "Serveur/cabinet/domain.py": "0301a4015932b0af1bd1b04246cef41c118c90fafacc387bdd5203ec63cda2f5",
   "Serveur/cabinet/files.py": "3e4f0328c40d5d434664ad1f6d7d566a5146c522403217ec8005e54d237fee2c",
   "Serveur/cabinet/migration.py": "8ac8921d2a06f797de380dab684eda5ca361a0e3543b0f35ba3470e575f03119",
-  "Serveur/cabinet/schema.sql": "7b45a91d184717a0da6288d0bbf80701f76e7f40b3796b13f1686e17eb47f737",
-  "Serveur/cabinet/service.py": "fe30a579d35ab5787c5438fac489ab6f4187e2a1c666752642236d2247147f89",
-  "Serveur/compose.yaml": "01f71ab3ad3995f18ec54cbe1f93b11437c2a578e5c4571f66fc696bfd8fc50d",
+  "Serveur/cabinet/ovh_sms.py": "758c9f6fa984e447b06c8185cb7a3a5cfcb41e9a2cb183f0576f7000d85d6edc",
+  "Serveur/cabinet/schema.sql": "cc7083fc70b05a4812ed26978257dc940b8155e460856b23ed84420af5aa258a",
+  "Serveur/cabinet/service.py": "c6678679073afe9cd2f8da2110b8c39997bc6135d9c18cec6dde6d44654c7cf6",
+  "Serveur/cabinet/sms.py": "42b37c632aafbcd2743a92e98c829d90e60587d7ac2dbbbadd9d4fd9a50182c1",
+  "Serveur/compose.sms.yaml": "9b9db99489036ee676ff250fc29cfd7387a0571e5131439cb9c65e84becd8b1c",
+  "Serveur/compose.yaml": "9e870e2e64f3db6656a6575ac3bbd50cbd085f2fae1990e9048ae60d4e594a17",
   "Serveur/init-db.sh": "4c6c9072a4931befa287d66fe063f8656631789bab7b89467cbb7fe4bf737288",
   "Serveur/preparer_secrets.py": "1276da746a1aaf7cdde53067bee4719d0e77ec72b8cfb39b5bbb3727dc9c1ab2",
-  "Serveur/requirements.txt": "d07637652438bddf5e52ab1593c9a3f98d5c378b80d5c748c60efa8020413a8b",
+  "Serveur/preparer_sms.py": "70e76c1f6d473a1c4d3f026498e7b72bb9954927ecc8bbbddbd5293782aeef4f",
+  "Serveur/requirements.txt": "7f9213308cc27e98f08a6acd08aafc3c3b6316839ac0e32d1844921a7ae15c80",
   "Serveur/restaurer_nas_vide.sh": "e618a8e85f9c3925f7c434ec5407fb63c7947249d2ad927b367674aaeca0ddba",
   "Serveur/sauvegarder.sh": "914425e1661cfa4947c44a712e235a5c59702f1865bbb7ce5351b74bec9564e6",
   "Serveur/tests/conftest.py": "9128ca4d57dfb31ab63e0b8f1f27d9ebe9f0e6908f1a63030d63f67c736a93be",
   "Serveur/tests/test_domain.py": "a63c51b9214139daa60f5b2d5248fb85fae4b2cf130ec9c2ef2ad8c1f77393bb",
   "Serveur/tests/test_migration.py": "42535463e221ba0049a37241e93488e917e8240cf4b15114bfa7118ca0899064",
+  "Serveur/tests/test_ovh_sms.py": "58ea0b795fbf35f2ec7ba7783e214a9b4557bd5d980081c9febe6292f1b736fa",
+  "Serveur/tests/test_preparer_sms.py": "65895c09e500eafbf19e2662747fe3ba0204641b765c82626ea874ef857f9d08",
   "Serveur/tests/test_service.py": "a0a2a9f0ec1e9a990a9b70db9644f05d6725b46ec2993fe913e0df03752691c0",
+  "Serveur/tests/test_sms.py": "a868f46ca951f0b15436ffce677890ef403cf88fb396f453ad102cb51e6ab037",
   "Serveur/verifier_sauvegarde.sh": "cd26d9a182d4a3469730aaa307dd77897ba9d1eba1411817137040380f0f42fa",
   "Src/Commun/modConfig.bas": "73e8313d9142637a94b629a2d92d04d68fb77eef8d43f963a0f0127403057d19",
   "Src/Commun/modFichiers.bas": "7874f118e55e445942b67acbdd678f257657a9d8071a5226e980e84abebb2ca9",
   "Src/Commun/modGdt.bas": "24c4c7e3251343482e1e961b94008fdbc09d1d7730fbd307a7e252328e049e34",
   "Src/Commun/modJson.bas": "95a7c2ceb1c7d4041ffdc6b92e144d1a0066523d89a3836bd0c383bdf0317636",
   "Src/Commun/modLog.bas": "71df3a5a8df115a7757f32f4b7f979263e744597dc429500115711db53afb961",
-  "Src/Commun/modServiceNas.bas": "0d1ac8803018e92ab26c8d1a31e0e7f5b6891743280c1c6d00541745df898121",
+  "Src/Commun/modServiceNas.bas": "56d3cddd9e4372f415833a4942559e162a3f58f32abb39f7d381016f4d47461d",
   "Src/Commun/modTexte.bas": "505d95a246a545e914b13e121f907d61b23d635a8fa95c24b308c1d4f43e3726",
   "Src/ConfigDefaut/config.ini": "690c45fd11a297c48cbf9ed992842000ef0794d9986b6e132ab2ad37e4904358",
   "Src/Excel/Feuil1.cls": "8b6d1fc4f872634510d7a8323acaeca8b89024c115aac0c3e7c5dcfd25331905",
@@ -145,6 +155,7 @@ $Empreintes=@'
   "Src/Excel/modCerfaPrint.bas": "60e259b194cec30892333bf0fe0b5d93a54df352306bd59d9dd6263bc983c82c",
   "Src/Excel/modEchange.bas": "6ba940c4cda9506b98caab5abb4c73adb2838e2cc566c0c4d238f37c42383388",
   "Src/Excel/modJournal.bas": "f6a070602dbc4ae3eed137c330e51309ea3c505543db2c663ca0e1c4e257dd9d",
+  "Src/Excel/modSms.bas": "669d24eab873b6ba427f5b8071c7c6e4abc40ca3792cfe55684a1a7c69668633",
   "Src/Excel/modUI.bas": "196d2616e76db8923e6597f06f96020bebaff45a79fc5a9c5611d21cee90c08d",
   "Src/Excel/ufChoixActe.vba": "e674782549d343de5994462d07b2f0cbaee5c916b4b7124264bdcb7129a1df55",
   "Src/Excel/ufCorrespEdit.vba": "376b40235220f678a9fcad44318a393e846413fc1e96275f0d5f4c300c0ab170",
@@ -199,7 +210,7 @@ $Empreintes=@'
   "Src/Word/ufListe.vba": "fd55bbfcc0c18450f1d5ff2739aaa5f266c2b52d40b7fbcee5358c520c683113",
   "Src/Word/ufProgression.vba": "49b383108d2e7c85f27b4f4aadd438c0251042e412cc36c06a60adb7a611f6b2",
   "Tests/audit_statique.py": "71989526985a724ad4f6c070a1497145c4bd0a6c49856411e8653ac9e9e6d17b",
-  "Tests/inventaire_sources.json": "eba0aa1db04e586b164752ff77b616d29a5cb6c4ee4f321fe5abb64ccb0cd271",
+  "Tests/inventaire_sources.json": "d01d6fd5810ce15dd31a16363594ec3ccd7d28cef116e68a9a856dda1e4630ed",
   "Tests/nettoyage_sources.json": "f3b54768aca28e41878d9bd36a147d7f2f7da5815609e85576d2a03986c5e07d",
   "Tests/schema_reponse_api.json": "fbf5f9805faa23b77cdffe368bdd737e320665c58b75a528a268f69ac06665f4",
   "Tests/test_assistant.ps1": "11cc4bb1293777569a72537d23a203dbc70da60f191ae37fc9650b9b728bc2f6",
@@ -207,8 +218,10 @@ $Empreintes=@'
   "Tests/test_choix_nas.ps1": "54dd2afe5dde485758abdb0dc8064f00bf5e6a7b87689fe41e8deebd65201c0c",
   "Tests/test_compilation_office.ps1": "dfb927de3bf82ba3d31a304b17f944fdb0ae3d73b589ab2f7002aadcf0b2de9b",
   "Tests/test_construction.ps1": "4718fae561570b4d477c7a990cd24aec3cdd5535cc288d406cc2d545cd1b145e",
-  "Tests/test_feuilles_excel.ps1": "4d552b64e4a44913daa035af1ee346e2c7d9ac3f1b1d8c9218f1eef82a21c48a",
+  "Tests/test_feuilles_excel.ps1": "b4a99e968b5aba923539121da3c4548b9f9e4d540730368a9fdcafe6f877694c",
+  "Tests/test_image_permissions.sh": "ae34c465ef05c08667703e9bc2609f05112e862c2115859edd03ca80ed8b5c2d",
   "Tests/test_installation.ps1": "9b56f991c5949918038f04535259b800f8f293866f309fa9dbc37fcf12b44617",
+  "Tests/test_lancement_direct.ps1": "44dd1fc6b61d15d73c779b298764470954a77f51a6f158ec9282c77bbdf71cc5",
   "Tests/test_sqlite.py": "b72e003154f16caf168fbd660a0e68c676196ec52eca3c496cefac603c11368d",
   "Tests/verification_livraison.json": "824c011534ea20fa09f6cf299ab28b7b7498fc67ce1fc158270e849992196486"
 }
@@ -217,7 +230,7 @@ $bootLock=$null
 try {
     if ($env:OS -ne 'Windows_NT') { throw 'Ce lanceur necessite Windows.' }
     Write-Host ('Cabinet Cardio - installation guidee - version '+$Commit.Substring(0,7))
-    Write-Host 'Utilisez votre session Windows habituelle, sans Executer en tant qu administrateur.'
+    Write-Host 'Branche SMS en essai. Utilisez la session Windows et le NAS de test dedies, sans droits administrateur.'
     $cache=Join-Path $env:LOCALAPPDATA 'CabinetCardio\Installation\Sources'
     [void][IO.Directory]::CreateDirectory($cache)
     $bootLock=[IO.File]::Open((Join-Path $cache 'telechargement.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
@@ -225,7 +238,7 @@ try {
     if (-not (Test-Path -LiteralPath $package)) {
         $url="https://github.com/Mandagoutolivier/chatgpt/archive/$Commit.zip"
         Write-Host ''
-        Write-Host 'Le navigateur va telecharger une version precise du depot prive.'
+        Write-Host 'Le navigateur va telecharger une version precise du depot GitHub.'
         Write-Host 'Si GitHub demande une connexion, utilisez votre compte ayant acces au depot.'
         Write-Host 'Si une page 404 apparait : connectez-vous a github.com, puis rouvrez le lien ci-dessous.'
         Write-Host $url
