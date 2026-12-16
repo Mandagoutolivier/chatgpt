@@ -34,6 +34,25 @@ Public Function JsonValeur(ByVal valeur As Variant) As String
     End If
 End Function
 
+' Le service NAS renvoie du JSON UTF-8. WinHTTP peut choisir une autre
+' page de codes quand application/json ne precise pas le charset.
+Private Function ReponseUtf8(ByVal http As Object) As String
+    Dim octets As Variant, flux As Object, texte As String
+    octets = http.ResponseBody
+    Set flux = CreateObject("ADODB.Stream")
+    flux.Type = 1
+    flux.Open
+    flux.Write octets
+    flux.Position = 0
+    flux.Type = 2
+    flux.Charset = "utf-8"
+    texte = flux.ReadText(-1)
+    flux.Close
+    If Left$(texte, 1) = ChrW$(-257) Then texte = Mid$(texte, 2)
+    If Len(texte) > 4000000 Then Err.Raise vbObjectError + 1102, "Service NAS", "Reponse trop volumineuse."
+    ReponseUtf8 = texte
+End Function
+
 Public Function Appeler(ByVal operation As String, ByVal params As Object) As Object
     Dim requete As Object, reponse As Object, http As Object, flux As Object
     Dim base As String, jeton As String, payload As String, cle As String, octets As Variant
@@ -65,8 +84,7 @@ Public Function Appeler(ByVal operation As String, ByVal params As Object) As Ob
     http.SetRequestHeader "Content-Type", "application/json; charset=utf-8"
     http.SetRequestHeader "Authorization", "Bearer " & jeton
     http.Send octets
-    If Len(http.ResponseText) > 4000000 Then Err.Raise vbObjectError + 1102, "Service NAS", "Reponse trop volumineuse."
-    Set reponse = modJson.JsonParse(http.ResponseText)
+    Set reponse = modJson.JsonParse(ReponseUtf8(http))
     If http.Status < 200 Or http.Status >= 300 Then
         If http.Status < 500 Then mEnAttente.Remove cle
         If reponse.Exists("error") Then Err.Raise vbObjectError + 1103, "Service NAS", CStr(reponse("error"))
